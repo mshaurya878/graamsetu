@@ -1,0 +1,118 @@
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Allow from all
+</IfModule>
+
+# =============================================================================
+# GraamSetu – public/.htaccess
+# Rewrites all requests through index.php (front controller pattern).
+# Also sets security headers, blocks sensitive files, enables compression
+# and browser-side caching for static assets.
+# =============================================================================
+
+Options -Indexes
+
+# ---------------------------------------------------------------------------
+# Rewrite engine
+# ---------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If the app lives in a sub-directory (e.g. /graamsetu/public), Apache sets
+    # REDIRECT_BASE automatically; keep this generic so it works at any path.
+    RewriteBase /graamsetu/public/
+
+    # 1. Let real files and directories pass through unchanged
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 2. Everything else → front controller
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Security headers
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    # Prevent MIME-type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Disallow framing (clickjacking protection)
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Referrer policy – don't leak full URL to third parties
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Basic XSS protection header (legacy browsers)
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Permissions Policy – restrict access to sensitive browser features
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Block access to sensitive file types
+# ---------------------------------------------------------------------------
+<FilesMatch "\.(env|log|json|lock|md|sh|sql|htpasswd|htaccess)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ---------------------------------------------------------------------------
+# Compression (mod_deflate)
+# ---------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+    AddOutputFilterByType DEFLATE text/javascript application/javascript application/x-javascript
+    AddOutputFilterByType DEFLATE application/json application/xml application/xhtml+xml
+    AddOutputFilterByType DEFLATE image/svg+xml font/ttf font/otf font/woff font/woff2
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Static asset caching
+# ---------------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # Images
+    ExpiresByType image/jpg          "access plus 1 year"
+    ExpiresByType image/jpeg         "access plus 1 year"
+    ExpiresByType image/png          "access plus 1 year"
+    ExpiresByType image/gif          "access plus 1 year"
+    ExpiresByType image/svg+xml      "access plus 1 year"
+    ExpiresByType image/webp         "access plus 1 year"
+    ExpiresByType image/x-icon       "access plus 1 year"
+
+    # Fonts
+    ExpiresByType font/ttf           "access plus 1 year"
+    ExpiresByType font/otf           "access plus 1 year"
+    ExpiresByType font/woff          "access plus 1 year"
+    ExpiresByType font/woff2         "access plus 1 year"
+
+    # CSS & JS (shorter TTL so deploys propagate quickly)
+    ExpiresByType text/css           "access plus 1 month"
+    ExpiresByType text/javascript    "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+
+    # Default fallback
+    ExpiresDefault "access plus 2 days"
+</IfModule>
+
+# Cache-Control headers to complement mod_expires
+<IfModule mod_headers.c>
+    <FilesMatch "\.(ico|jpg|jpeg|png|gif|svg|webp|woff|woff2|ttf|otf)$">
+        Header append Cache-Control "public, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
+        Header append Cache-Control "public"
+    </FilesMatch>
+</IfModule>
+

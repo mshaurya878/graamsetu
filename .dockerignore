@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.git
+storage/logs/*
+storage/sessions/*
+storage/uploads/*
+!storage/uploads/.htaccess
+storage/private/*
+storage/uploaded_design/*
+tests/*cookie*.txt

@@ -1,0 +1,163 @@
+/**
+ * GraamSetu — Responsive & Accessibility Design Rules
+ */
+
+/* ==========================================================================
+   1. TABLET & BELOW (max-width: 1023px)
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    flex: none;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border, #e2e8f0);
+    padding: 0.5rem 0;
+  }
+
+  .admin-sidebar__nav {
+    display: flex;
+    overflow-x: auto;
+    padding: 0 1rem;
+    gap: 0.5rem;
+  }
+
+  .admin-sidebar__link {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+  }
+
+  .admin-sidebar__link:hover,
+  .admin-sidebar__link.is-active {
+    border-left-color: transparent;
+    border-bottom-color: var(--color-primary, #1a6b3c);
+  }
+
+  .admin-main {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* ==========================================================================
+   2. MOBILE PHONES (max-width: 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .navbar__links,
+  .navbar__actions {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: block;
+  }
+
+  /* Mobile menu open state */
+  .navbar--open .navbar__links,
+  .navbar--open .navbar__actions {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 4.25rem;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--color-border, #e2e8f0);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .search-bar {
+    flex-direction: column;
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+
+  .grid--2, .grid--3, .grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .grievance-banner {
+    padding: 2rem 1.25rem;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn {
+    min-height: 44px; /* WCAG 2.2 touch target */
+  }
+
+  .form-control {
+    min-height: 44px;
+    font-size: 16px; /* Prevents auto-zoom on iOS */
+  }
+}
+
+/* ==========================================================================
+   3. ACCESSIBILITY & PREFERENCES
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary, #1a6b3c);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -999px;
+  left: 1rem;
+  background: var(--color-primary, #1a6b3c);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  z-index: 9999;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

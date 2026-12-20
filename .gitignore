@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Runtime storage, uploads, sessions, logs, and backups
+storage/logs/*
+!storage/logs/.gitkeep
+storage/sessions/*
+storage/uploads/*
+!storage/uploads/.htaccess
+storage/private/*
+storage/uploaded_design/
+storage/firewall_backup_*
+storage/security_backup_*
+storage/conversation_backup/
+storage/*.pdf
+*.log
+
+# Dependencies
+vendor/
+
+# Local OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+tests/*cookie*.txt
